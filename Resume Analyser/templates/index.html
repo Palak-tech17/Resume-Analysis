@@ -1,0 +1,77 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Google Font -->
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    </head>
+
+<body>
+
+<div class="container">
+
+    <h1>  Resume Analyzer</h1>
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+        <!-- Resume Upload -->
+        <label>Upload Resume</label>
+        <span class="file-label">Supported: PDF / DOCX</span>
+        <input type="file" name="resume" required>
+
+        <!-- Role Selection -->
+         <label>Select Job Role</label>
+<select name="role">
+
+    <!-- Development Roles -->
+    <option value="web">  Web Developer</option>
+    <option value="frontend">  Frontend Developer</option>
+    <option value="backend">  Backend Developer</option>
+    <option value="fullstack">  Full Stack Developer</option>
+    <option value="mobile">  Mobile App Developer</option>
+
+    <!-- Data & AI -->
+    <option value="data">  Data Scientist</option>
+    <option value="analyst">  Data Analyst</option>
+    <option value="ml">  Machine Learning Engineer</option>
+    <option value="ai">  AI Engineer</option>
+
+    <!-- Core CS Roles -->
+    <option value="software">  Software Engineer</option>
+    <option value="system">  System Engineer</option>
+
+    <!-- Cyber & Cloud -->
+    <option value="cyber">  Cyber Security Analyst</option>
+    <option value="cloud">  Cloud Engineer</option>
+    <option value="devops">  DevOps Engineer</option>
+
+    <!-- Testing & QA -->
+    <option value="qa">  QA / Test Engineer</option>
+
+    <!-- Others -->
+    <option value="uiux">  UI/UX Designer</option>
+    <option value="game">  Game Developer</option>
+    <option value="blockchain">  Blockchain Developer</option>
+
+    <!-- Default -->
+    <option value="general">  General</option>
+
+</select>
+
+        <!-- Job Description -->
+        <label>Job Description (Optional)</label>
+        <textarea name="jobdesc" placeholder="Paste job description here..."></textarea>
+
+        <!-- Submit Button -->
+        <button type="submit">  Analyze Resume</button>
+
+    </form>
+
+</div>
+
+</body>
+</html> 

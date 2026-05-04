@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analysis Result</title>
+    <link rel="stylesheet" href="/static/result.css">
+
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+ <div class="title">Career Fit Report</div>
+ <div class="card score-box">
+
+    <!-- LEFT SIDE -->
+    <div>
+        <h2>ATS Score: {{score}}%</h2>
+
+        <div class="progress">
+            <div class="progress-bar" style="width: {{score}}%;">
+                {{score}}%
+            </div>
+        </div>
+
+        {% if match_score %}
+        <h2 class="match-score">Job Match Score: {{match_score}}%</h2>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT SIDE (CIRCLE) -->
+    <div class="circle-wrap">
+        <div class="circle" style="--value: {{score}};">
+            <span>{{score}}%</span>
+        </div>
+    </div>
+
+</div>
+    <!-- Skills Section -->
+    <div class="card">
+        <div class="grid">
+
+            <!-- ✅ Found -->
+            <div class="box found">
+                <h3>  Skills Found</h3>
+                <ul>
+                    {% if found %}
+                        {% for skill in found %}
+                        <li>{{skill}}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No matching skills found</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <!-- ❌ Missing -->
+            <div class="box missing">
+                <h3>  Missing Skills</h3>
+                <ul>
+                    {% if missing %}
+                        {% for skill in missing %}
+                        <li>{{skill}}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No missing skills  </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    
+     <div class="card learning-card">
+
+    <h3>Learn Missing Skills (Free Resources)</h3>
+
+    <div class="learning-grid">
+
+        <!-- LEFT: Learning -->
+        <div class="learning-left">
+            <h4>Unreal Projects You Can Build</h4>
+
+            {% for skill, link in learning.items() %}
+            <div class="skill-item">
+                <span>{{skill}}</span>
+                <a href="{{link}}" target="_blank" class="btn-orange">
+                    Start Learning
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- RIGHT: Projects -->
+        <div class="learning-right">
+            {% for skill, project in projects.items() %}
+            <div class="project-item">
+                <div>
+                    <strong>{{skill}}</strong>
+                    <p>{{project.title}}</p>
+                </div>
+                <a href="{{project.link}}" target="_blank" class="btn-purple">
+                    View Project
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+    <div class="grid">
+
+    <!-- ➕ Additional Skills -->
+    {% if additional %}
+    <div class="card additional-card">
+        <h3>Additional Skills</h3>
+
+        <div class="skill-list">
+            {% for skill in additional %}
+            <div class="skill-item">
+                <span class="icon blue">✔</span>
+                <span>{{skill}}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+
+    <!-- 💡 Suggestions -->
+    <div class="card suggestion-card">
+        <h3>Suggestions</h3>
+
+        <div class="suggestion-list">
+            {% for s in suggestions %}
+            <div class="suggestion-item">
+                <span class="icon orange">●</span>
+                <span>{{s}}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+    <!-- Button -->
+    <div class="btn">
+        <a href="/">  Analyze Another Resume</a>
+    </div>
+
+</div>
+ 
+
+</body>
+</html>
